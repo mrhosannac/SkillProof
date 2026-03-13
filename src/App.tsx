@@ -12,7 +12,6 @@ import CVGeneratorPage from "./pages/CVGeneratorPage";
 import MockInterviewPage from "./pages/MockInterviewPage";
 import DashboardPage from "./pages/DashboardPage";
 import NotFound from "./pages/NotFound";
-import Navbar from "./components/Navbar";
 import JourneyTracker from "./components/JourneyTracker";
 
 const queryClient = new QueryClient();
@@ -24,7 +23,6 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Navbar />
           <JourneyTracker />
           <Routes>
             <Route path="/" element={<LandingPage />} />
