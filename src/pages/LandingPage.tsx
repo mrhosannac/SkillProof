@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Target, FileText, MessageSquare, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TypewriterText from "@/components/TypewriterText";
 
 const features = [
   { icon: Target, title: "Skills Assessment", desc: "Take a quick quiz to evaluate your current skill level" },
@@ -22,7 +23,10 @@ const LandingPage = () => {
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-foreground leading-tight">
             Turn your skills into{" "}
-            <span className="text-gradient">opportunities</span>
+            <TypewriterText
+              words={["opportunities", "careers", "success", "impact"]}
+              className="text-gradient"
+            />
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
             SkillProof helps Nigerian students and graduates assess their skills, close their gaps, and land jobs — powered by AI.
@@ -45,8 +49,12 @@ const LandingPage = () => {
             Everything you need to launch your career
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {features.map((f) => (
-              <div key={f.title} className="card-elevated flex gap-4 items-start animate-scale-in">
+            {features.map((f, i) => (
+              <div
+                key={f.title}
+                className="card-elevated flex gap-4 items-start animate-scale-in hover:scale-[1.02] transition-transform"
+                style={{ animationDelay: `${i * 100}ms`, animationFillMode: "both" }}
+              >
                 <div className="p-3 rounded-lg bg-primary/10 shrink-0">
                   <f.icon className="h-6 w-6 text-primary" />
                 </div>
