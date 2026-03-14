@@ -16,15 +16,14 @@ const CVGeneratorPage = () => {
   const cvRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<"form" | "preview">("form");
+  const [cvData, setCvData] = useState<CVData>(() =>
+    createEmptyCVData(user?.fullName || "", user?.topSkills || [])
+  );
 
   if (!user) {
     navigate("/onboarding");
     return null;
   }
-
-  const [cvData, setCvData] = useState<CVData>(() =>
-    createEmptyCVData(user.fullName, user.topSkills)
-  );
 
   const handleCopy = () => {
     const text = cvRef.current?.innerText || "";
