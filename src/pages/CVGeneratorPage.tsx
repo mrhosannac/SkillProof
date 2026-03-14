@@ -95,7 +95,7 @@ const CVGeneratorPage = () => {
             </div>
 
             {/* Preview */}
-            <div className={`${activeTab === "preview" ? "block" : "hidden"} lg:block`}>
+            <div className={`${activeTab === "preview" ? "block" : "hidden"} lg:block overflow-x-auto`}>
               <div className="sticky top-20">
                 <CVPreview data={cvData} field={user.fieldOfInterest} previewRef={cvRef} />
 
