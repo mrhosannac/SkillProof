@@ -12,7 +12,6 @@ import CVGeneratorPage from "./pages/CVGeneratorPage";
 import MockInterviewPage from "./pages/MockInterviewPage";
 import DashboardPage from "./pages/DashboardPage";
 import NotFound from "./pages/NotFound";
-import JourneyTracker from "./components/JourneyTracker";
 import Navbar from "./components/Navbar";
 
 const queryClient = new QueryClient();
