@@ -40,7 +40,7 @@ const CVPreview = ({ data, field, previewRef }: CVPreviewProps) => {
   const hasSkills = data.skillCategories.some((c) => c.name && c.skills);
   const hasExperience = data.workExperience.some((e) => e.jobTitle || e.company);
   const hasProjects = data.projects.some((p) => p.title);
-  const hasEducation = data.education.degree || data.education.institution;
+  const hasEducation = !!(data.education.degree || data.education.institution);
   const hasCertifications = data.certifications.some((c) => c.name);
   const hasAwards = data.awards.some((a) => a.description);
 
