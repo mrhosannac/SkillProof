@@ -8,6 +8,31 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Confetti from "@/components/Confetti";
 import PageTransition from "@/components/PageTransition";
 
+const QuizStepTracker = ({ current, total }: { current: number; total: number }) => (
+  <div className="flex items-center justify-center gap-0 mb-4 px-2">
+    {Array.from({ length: total }, (_, i) => (
+      <div key={i} className="flex items-center">
+        <div
+          className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all ${
+            i < current
+              ? "bg-primary/20 text-primary"
+              : i === current
+              ? "bg-primary text-primary-foreground ring-2 ring-primary/20"
+              : "bg-muted text-muted-foreground"
+          }`}
+        >
+          {i < current ? <CheckCircle2 className="h-3 w-3" /> : i + 1}
+        </div>
+        {i < total - 1 && (
+          <div
+            className={`w-4 h-px ${i < current ? "bg-primary/30" : "bg-border"}`}
+          />
+        )}
+      </div>
+    ))}
+  </div>
+);
+
 const QuizPage = () => {
   const navigate = useNavigate();
   const { user, setUser } = useAppContext();
@@ -71,6 +96,9 @@ const QuizPage = () => {
           </div>
 
           <div className="card-elevated animate-scale-in" key={current}>
+            {/* Step tracker inside the card */}
+            <QuizStepTracker current={current} total={questions.length} />
+
             <h2 className="text-lg font-semibold text-foreground mb-5">{q.question}</h2>
             <div className="space-y-3">
               {q.options.map((opt, i) => (

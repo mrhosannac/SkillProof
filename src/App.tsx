@@ -24,7 +24,6 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Navbar />
-          <JourneyTracker />
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/onboarding" element={<OnboardingPage />} />
