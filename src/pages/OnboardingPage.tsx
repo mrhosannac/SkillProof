@@ -5,26 +5,28 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowRight, User, Briefcase, GraduationCap, Sparkles } from "lucide-react";
+import { ArrowRight, User, Briefcase, GraduationCap, Sparkles, Star } from "lucide-react";
 
 const fields: FieldOfInterest[] = ["Tech", "Business", "Creative", "Healthcare", "Education"];
-const levels: CurrentLevel[] = ["Student", "Fresh Graduate", "1-2 years experience"];
+const levels: CurrentLevel[] = ["Beginner", "Intermediate", "Expert / Senior"];
 
 const OnboardingPage = () => {
   const navigate = useNavigate();
   const { setUser } = useAppContext();
   const [fullName, setFullName] = useState("");
   const [field, setField] = useState<FieldOfInterest | "">("");
+  const [specialty, setSpecialty] = useState("");
   const [level, setLevel] = useState<CurrentLevel | "">("");
   const [skills, setSkills] = useState("");
 
-  const canSubmit = fullName.trim() && field && level && skills.trim();
+  const canSubmit = fullName.trim() && field && specialty.trim() && level && skills.trim();
 
   const handleSubmit = () => {
     if (!canSubmit) return;
     setUser({
       fullName: fullName.trim(),
       fieldOfInterest: field as FieldOfInterest,
+      specialty: specialty.trim(),
       currentLevel: level as CurrentLevel,
       topSkills: skills.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3),
     });
@@ -53,6 +55,11 @@ const OnboardingPage = () => {
                 {fields.map((f) => <SelectItem key={f} value={f}>{f}</SelectItem>)}
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="flex items-center gap-2"><Star className="h-4 w-4 text-primary" />Specialty</Label>
+            <Input placeholder="e.g. Data Analysis, UI/UX Design, Digital Marketing, Nursing" value={specialty} onChange={(e) => setSpecialty(e.target.value)} />
           </div>
 
           <div className="space-y-2">

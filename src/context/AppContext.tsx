@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
 export type FieldOfInterest = "Tech" | "Business" | "Creative" | "Healthcare" | "Education";
-export type CurrentLevel = "Student" | "Fresh Graduate" | "1-2 years experience";
+export type CurrentLevel = "Beginner" | "Intermediate" | "Expert / Senior";
 
 export interface UserProfile {
   fullName: string;
   fieldOfInterest: FieldOfInterest;
+  specialty: string;
   currentLevel: CurrentLevel;
   topSkills: string[];
   quizScore?: number;
