@@ -40,13 +40,13 @@ const QuizPage = () => {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
+  const questions = useMemo(() => user ? generateSkillQuiz(user.topSkills) : [], [user?.topSkills]);
 
   if (!user) {
     navigate("/onboarding");
     return null;
   }
 
-  const questions = useMemo(() => generateSkillQuiz(user.topSkills), [user.topSkills]);
   const progress = ((current + 1) / questions.length) * 100;
 
   const handleNext = () => {
