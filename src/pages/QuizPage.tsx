@@ -46,7 +46,7 @@ const QuizPage = () => {
     return null;
   }
 
-  const questions = quizData[user.fieldOfInterest];
+  const questions = useMemo(() => generateSkillQuiz(user.topSkills), [user.topSkills]);
   const progress = ((current + 1) / questions.length) * 100;
 
   const handleNext = () => {
