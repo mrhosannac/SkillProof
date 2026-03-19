@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/context/AppContext";
-import quizData from "@/data/quizData";
+import { generateSkillQuiz } from "@/data/skillQuizData";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -40,13 +40,13 @@ const QuizPage = () => {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
+  const questions = useMemo(() => user ? generateSkillQuiz(user.topSkills) : [], [user?.topSkills]);
 
   if (!user) {
     navigate("/onboarding");
     return null;
   }
 
-  const questions = quizData[user.fieldOfInterest];
   const progress = ((current + 1) / questions.length) * 100;
 
   const handleNext = () => {
@@ -90,7 +90,7 @@ const QuizPage = () => {
           <div className="mb-6">
             <div className="flex justify-between items-center mb-2">
               <span className="text-sm font-medium text-muted-foreground">Question {current + 1} of {questions.length}</span>
-              <span className="text-sm font-semibold text-primary">{user.fieldOfInterest}</span>
+              <span className="text-sm font-semibold text-primary">{user.topSkills.join(", ")}</span>
             </div>
             <Progress value={progress} className="h-2" />
           </div>
