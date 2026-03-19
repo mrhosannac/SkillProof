@@ -72,10 +72,10 @@ const Navbar = () => {
                 key={path}
                 to={path}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
                   active
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                    ? "text-primary"
+                    : "text-muted-foreground"
                 }`}
               >
                 <Icon className="h-4 w-4" />
