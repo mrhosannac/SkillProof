@@ -90,7 +90,7 @@ const QuizPage = () => {
           <div className="mb-6">
             <div className="flex justify-between items-center mb-2">
               <span className="text-sm font-medium text-muted-foreground">Question {current + 1} of {questions.length}</span>
-              <span className="text-sm font-semibold text-primary">{user.fieldOfInterest}</span>
+              <span className="text-sm font-semibold text-primary">{user.topSkills.join(", ")}</span>
             </div>
             <Progress value={progress} className="h-2" />
           </div>
