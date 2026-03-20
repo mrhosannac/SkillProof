@@ -97,7 +97,7 @@ const CVGeneratorPage = () => {
             {/* Preview – scaled to fit column */}
             <div className={`${activeTab === "preview" ? "block" : "hidden"} lg:block min-w-0 overflow-hidden`}>
               <div className="sticky top-20">
-                <div className="origin-top-left" style={{ transform: 'scale(0.67)', width: 794, marginBottom: 'calc(-1123px * (1 - 0.67))' }}>
+                <div className="origin-top-left" style={{ transform: 'scale(0.68)', width: 794, marginBottom: 'calc(-1123px * (1 - 0.68))' }}>
                   <CVPreview data={cvData} field={user.fieldOfInterest} previewRef={cvRef} />
                 </div>
 
