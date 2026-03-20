@@ -88,16 +88,18 @@ const CVGeneratorPage = () => {
           </div>
 
           {/* Desktop: side-by-side / Mobile: tabbed */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6">
             {/* Form */}
-            <div className={`${activeTab === "form" ? "block" : "hidden"} lg:block`}>
+            <div className={`${activeTab === "form" ? "block" : "hidden"} lg:block min-w-0`}>
               <CVForm data={cvData} field={user.fieldOfInterest} onChange={setCvData} />
             </div>
 
-            {/* Preview */}
-            <div className={`${activeTab === "preview" ? "block" : "hidden"} lg:block overflow-x-auto`}>
+            {/* Preview – scaled to fit column */}
+            <div className={`${activeTab === "preview" ? "block" : "hidden"} lg:block min-w-0 overflow-hidden`}>
               <div className="sticky top-20">
-                <CVPreview data={cvData} field={user.fieldOfInterest} previewRef={cvRef} />
+                <div className="origin-top-left" style={{ transform: 'scale(var(--cv-scale, 0.55))', width: 794, marginBottom: 'calc(-1123px * (1 - var(--cv-scale, 0.55)))' }}>
+                  <CVPreview data={cvData} field={user.fieldOfInterest} previewRef={cvRef} />
+                </div>
 
                 {/* Action buttons */}
                 <div className="flex gap-3 mt-4">
