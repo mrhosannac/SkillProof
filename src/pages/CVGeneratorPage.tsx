@@ -41,7 +41,7 @@ const CVGeneratorPage = () => {
     const html2pdf = (await import("html2pdf.js")).default;
     html2pdf()
       .set({
-        margin: [0.315, 0.315, 0.315, 0.315], // ~0.8cm
+        margin: [0.394, 0.394, 0.394, 0.394], // ~1cm
         filename: `${user.fullName.replace(/\s+/g, "_")}_CV.pdf`,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
@@ -97,7 +97,7 @@ const CVGeneratorPage = () => {
             {/* Preview – scaled to fit column */}
             <div className={`${activeTab === "preview" ? "block" : "hidden"} lg:block min-w-0 overflow-hidden`}>
               <div className="sticky top-20">
-                <div className="origin-top-left" style={{ transform: 'scale(0.6)', width: 794, marginBottom: 'calc(-1123px * (1 - 0.6))' }}>
+                <div className="origin-top-left" style={{ transform: 'scale(0.85)', width: 794, marginBottom: 'calc(-1123px * (1 - 0.85))' }}>
                   <CVPreview data={cvData} field={user.fieldOfInterest} previewRef={cvRef} />
                 </div>
 
