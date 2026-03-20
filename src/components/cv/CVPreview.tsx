@@ -11,7 +11,7 @@ interface CVPreviewProps {
 
 const A4_WIDTH = 794;
 const A4_HEIGHT = 1123;
-const MARGIN = 76; // ~20mm at 96dpi
+const MARGIN = 30; // ~0.8cm at 96dpi
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
   <div className="mt-5 mb-2">
