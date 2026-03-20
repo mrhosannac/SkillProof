@@ -41,7 +41,7 @@ const CVGeneratorPage = () => {
     const html2pdf = (await import("html2pdf.js")).default;
     html2pdf()
       .set({
-        margin: [0.3, 0.3, 0.3, 0.3],
+        margin: [0.315, 0.315, 0.315, 0.315], // ~0.8cm
         filename: `${user.fullName.replace(/\s+/g, "_")}_CV.pdf`,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
