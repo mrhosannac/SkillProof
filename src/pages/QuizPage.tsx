@@ -7,31 +7,41 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Confetti from "@/components/Confetti";
 import PageTransition from "@/components/PageTransition";
+import AILoadingScreen from "@/components/AILoadingScreen";
 
-const QuizStepTracker = ({ current, total }: { current: number; total: number }) => (
-  <div className="flex items-center justify-center gap-0 mb-4 px-2">
-    {Array.from({ length: total }, (_, i) => (
-      <div key={i} className="flex items-center">
-        <div
-          className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all ${
-            i < current
-              ? "bg-primary/20 text-primary"
-              : i === current
-              ? "bg-primary text-primary-foreground ring-2 ring-primary/20"
-              : "bg-muted text-muted-foreground"
-          }`}
-        >
-          {i < current ? <CheckCircle2 className="h-3 w-3" /> : i + 1}
-        </div>
-        {i < total - 1 && (
-          <div
-            className={`w-4 h-px ${i < current ? "bg-primary/30" : "bg-border"}`}
-          />
-        )}
+const QuizStepTracker = ({ current, total }: { current: number; total: number }) => {
+  // Show at most 15 dots to avoid overflow
+  const showDots = total <= 15;
+  if (!showDots) {
+    return (
+      <div className="text-center text-xs font-medium text-muted-foreground mb-4">
+        Question {current + 1} of {total}
       </div>
-    ))}
-  </div>
-);
+    );
+  }
+  return (
+    <div className="flex items-center justify-center gap-0 mb-4 px-2 flex-wrap">
+      {Array.from({ length: total }, (_, i) => (
+        <div key={i} className="flex items-center">
+          <div
+            className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all ${
+              i < current
+                ? "bg-primary/20 text-primary"
+                : i === current
+                ? "bg-primary text-primary-foreground ring-2 ring-primary/20"
+                : "bg-muted text-muted-foreground"
+            }`}
+          >
+            {i < current ? <CheckCircle2 className="h-3 w-3" /> : i + 1}
+          </div>
+          {i < total - 1 && (
+            <div className={`w-4 h-px ${i < current ? "bg-primary/30" : "bg-border"}`} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const QuizPage = () => {
   const navigate = useNavigate();
@@ -40,7 +50,12 @@ const QuizPage = () => {
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
-  const questions = useMemo(() => user ? generateSkillQuiz(user.topSkills) : [], [user?.topSkills]);
+  const [showAnalysing, setShowAnalysing] = useState(false);
+
+  const questions = useMemo(
+    () => user ? generateSkillQuiz(user.topSkills, user.specialty, user.currentLevel) : [],
+    [user?.topSkills, user?.specialty, user?.currentLevel]
+  );
 
   if (!user) {
     navigate("/onboarding");
@@ -54,10 +69,16 @@ const QuizPage = () => {
     const newAnswers = [...answers, selected];
 
     if (current + 1 >= questions.length) {
-      const score = newAnswers.reduce((acc, ans, i) => acc + (ans === questions[i].correctIndex ? 10 : 0), 0);
+      const score = Math.round(
+        (newAnswers.reduce((acc, ans, i) => acc + (ans === questions[i].correctIndex ? 1 : 0), 0) / questions.length) * 100
+      );
       setUser((prev) => prev ? { ...prev, quizScore: score, quizAnswers: newAnswers } : prev);
       setShowCelebration(true);
-      setTimeout(() => navigate("/results"), 3000);
+      setTimeout(() => {
+        setShowCelebration(false);
+        setShowAnalysing(true);
+        setTimeout(() => navigate("/results"), 5000);
+      }, 2500);
     } else {
       setAnswers(newAnswers);
       setSelected(null);
@@ -66,6 +87,21 @@ const QuizPage = () => {
   };
 
   const q = questions[current];
+
+  if (showAnalysing) {
+    return (
+      <PageTransition>
+        <AILoadingScreen
+          messages={[
+            "Analysing your skills...",
+            "Comparing with employer demands...",
+            "Building your SkillProof report...",
+          ]}
+          interval={1500}
+        />
+      </PageTransition>
+    );
+  }
 
   if (showCelebration) {
     return (
@@ -76,7 +112,6 @@ const QuizPage = () => {
             <div className="text-6xl mb-4">🎉</div>
             <h2 className="text-3xl font-extrabold text-foreground mb-2">Quiz Complete!</h2>
             <p className="text-lg text-muted-foreground mb-2">Great job, {user.fullName}!</p>
-            <p className="text-sm text-muted-foreground animate-pulse">Preparing your results...</p>
           </div>
         </div>
       </PageTransition>
@@ -96,7 +131,6 @@ const QuizPage = () => {
           </div>
 
           <div className="card-elevated animate-scale-in" key={current}>
-            {/* Step tracker inside the card */}
             <QuizStepTracker current={current} total={questions.length} />
 
             <h2 className="text-lg font-semibold text-foreground mb-5">{q.question}</h2>

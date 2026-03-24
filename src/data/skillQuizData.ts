@@ -212,20 +212,56 @@ const skillQuestionBank: Record<string, QuizQuestion[]> = {
     { question: "What is depreciation?", options: ["Increase in value", "Decrease in asset value over time", "A tax benefit", "A type of investment"], correctIndex: 1 },
     { question: "What is an income statement?", options: ["A bank statement", "A report showing revenues and expenses over a period", "A tax document", "An invoice"], correctIndex: 1 },
   ],
+  // --- UI/UX Design ---
+  "ui/ux design": [
+    { question: "What is the purpose of a wireframe?", options: ["Final design", "A low-fidelity blueprint of a page layout", "A color palette", "A font choice"], correctIndex: 1 },
+    { question: "What is user persona?", options: ["A real user", "A fictional representation of target users", "A login system", "A design tool"], correctIndex: 1 },
+    { question: "What does usability testing evaluate?", options: ["Code quality", "How easily users can accomplish tasks", "Server speed", "Color contrast only"], correctIndex: 1 },
+    { question: "What is information architecture?", options: ["Building design", "Organizing and structuring content for usability", "A programming pattern", "Database design"], correctIndex: 1 },
+    { question: "What is a design system?", options: ["A single page design", "A collection of reusable components and guidelines", "A prototyping tool", "A color generator"], correctIndex: 1 },
+  ],
+  "web development": [
+    { question: "What is responsive design?", options: ["Fast loading", "Adapting layout to different screen sizes", "Server-side rendering", "Using animations"], correctIndex: 1 },
+    { question: "What is an API?", options: ["A programming language", "An interface for software to communicate", "A database", "A CSS framework"], correctIndex: 1 },
+    { question: "What is version control?", options: ["Tracking changes to code over time", "Website versioning for users", "A testing method", "A deployment tool"], correctIndex: 0 },
+    { question: "What is the DOM?", options: ["A database", "Document Object Model — the page structure in memory", "A CSS property", "A JavaScript library"], correctIndex: 1 },
+    { question: "What is HTTPS?", options: ["A programming language", "Secure HTTP protocol with encryption", "A file format", "A hosting service"], correctIndex: 1 },
+  ],
+  "software engineering": [
+    { question: "What is the DRY principle?", options: ["Delete Repeated Yields", "Don't Repeat Yourself", "Data Recovery Yield", "Dynamic Resource Yielding"], correctIndex: 1 },
+    { question: "What is unit testing?", options: ["Testing the full app", "Testing individual components in isolation", "User acceptance testing", "Performance testing"], correctIndex: 1 },
+    { question: "What is a design pattern?", options: ["A UI layout", "A reusable solution to common software problems", "A testing framework", "A deployment strategy"], correctIndex: 1 },
+    { question: "What is CI/CD?", options: ["Code Integration/Code Delivery", "Continuous Integration/Continuous Delivery", "Central Intelligence/Central Database", "Client Interface/Client Data"], correctIndex: 1 },
+    { question: "What is refactoring?", options: ["Adding new features", "Restructuring code without changing behavior", "Deleting code", "Writing documentation"], correctIndex: 1 },
+  ],
+  cybersecurity: [
+    { question: "What is phishing?", options: ["A type of fishing", "A social engineering attack using fake emails", "A firewall type", "A VPN protocol"], correctIndex: 1 },
+    { question: "What does a firewall do?", options: ["Speeds up internet", "Monitors and filters network traffic", "Stores passwords", "Creates backups"], correctIndex: 1 },
+    { question: "What is encryption?", options: ["Compressing files", "Converting data into a coded format", "Deleting data", "Backing up data"], correctIndex: 1 },
+    { question: "What is two-factor authentication?", options: ["Using two passwords", "Verifying identity with two different methods", "Having two accounts", "Logging in twice"], correctIndex: 1 },
+    { question: "What is a vulnerability?", options: ["A strong password", "A weakness that can be exploited", "An antivirus", "A backup system"], correctIndex: 1 },
+  ],
+  "cloud computing": [
+    { question: "What is cloud computing?", options: ["Weather prediction", "Delivering computing services over the internet", "Local storage", "A programming language"], correctIndex: 1 },
+    { question: "What is IaaS?", options: ["Internet as a Service", "Infrastructure as a Service", "Integration as a Service", "Intelligence as a Service"], correctIndex: 1 },
+    { question: "What is serverless computing?", options: ["No servers exist", "Cloud provider manages server infrastructure", "Peer-to-peer only", "Local computing"], correctIndex: 1 },
+    { question: "What is scalability?", options: ["Making things smaller", "Ability to handle growing workloads", "A security feature", "A programming language"], correctIndex: 1 },
+    { question: "What is a CDN?", options: ["Central Data Network", "Content Delivery Network", "Cloud Database Node", "Coded Domain Name"], correctIndex: 1 },
+  ],
 };
 
 // Fuzzy match a user skill to a key in the question bank
 function matchSkillToKey(skill: string): string | null {
   const normalized = skill.toLowerCase().trim();
-  
+
   // Exact match
   if (skillQuestionBank[normalized]) return normalized;
-  
+
   // Partial match: check if skill contains or is contained in a key
   for (const key of Object.keys(skillQuestionBank)) {
     if (normalized.includes(key) || key.includes(normalized)) return key;
   }
-  
+
   // Common aliases
   const aliases: Record<string, string> = {
     "js": "javascript",
@@ -264,10 +300,10 @@ function matchSkillToKey(skill: string): string | null {
     "sketch": "figma",
     "ux": "figma",
     "ui": "figma",
-    "ui/ux": "figma",
-    "ux/ui": "figma",
-    "user experience": "figma",
-    "user interface": "figma",
+    "ui/ux": "ui/ux design",
+    "ux/ui": "ui/ux design",
+    "user experience": "ui/ux design",
+    "user interface": "ui/ux design",
     "content writing": "writing",
     "copywriting": "writing",
     "technical writing": "writing",
@@ -315,14 +351,18 @@ function matchSkillToKey(skill: string): string | null {
     "trello": "project management",
     "asana": "project management",
     "product management": "project management",
-    "git": "react",
-    "github": "react",
-    "version control": "react",
-    "docker": "react",
-    "devops": "react",
-    "aws": "react",
-    "cloud computing": "react",
-    "networking": "communication",
+    "git": "software engineering",
+    "github": "software engineering",
+    "version control": "software engineering",
+    "docker": "software engineering",
+    "devops": "software engineering",
+    "aws": "cloud computing",
+    "azure": "cloud computing",
+    "gcp": "cloud computing",
+    "networking": "cybersecurity",
+    "information security": "cybersecurity",
+    "ethical hacking": "cybersecurity",
+    "penetration testing": "cybersecurity",
     "first aid": "nursing",
     "patient care": "nursing",
     "clinical": "nursing",
@@ -353,59 +393,111 @@ function matchSkillToKey(skill: string): string | null {
     "nlp": "machine learning",
     "natural language processing": "machine learning",
     "computer vision": "machine learning",
+    "frontend": "web development",
+    "backend": "web development",
+    "full stack": "web development",
+    "fullstack": "web development",
   };
-  
+
   if (aliases[normalized]) return aliases[normalized];
-  
+
   // Try partial alias match
   for (const [alias, key] of Object.entries(aliases)) {
     if (normalized.includes(alias) || alias.includes(normalized)) return key;
   }
-  
+
   return null;
 }
 
-// Generate quiz questions from user's top skills
-export function generateSkillQuiz(skills: string[]): QuizQuestion[] {
-  const questionsPerSkill = Math.max(3, Math.floor(10 / skills.length));
-  const allQuestions: QuizQuestion[] = [];
-  
-  for (const skill of skills) {
-    const matchedKey = matchSkillToKey(skill);
-    if (matchedKey && skillQuestionBank[matchedKey]) {
-      const pool = [...skillQuestionBank[matchedKey]];
-      // Shuffle
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      allQuestions.push(...pool.slice(0, questionsPerSkill));
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Determine target question count based on skills count and level
+function getTargetCount(skillsCount: number, level: string): number {
+  let base: number;
+  if (skillsCount <= 2) base = 10;
+  else if (skillsCount === 3) base = 15;
+  else base = 25;
+
+  // Level multiplier
+  if (level === "Expert / Senior") base = Math.min(30, Math.round(base * 1.3));
+  else if (level === "Intermediate") base = Math.min(30, Math.round(base * 1.1));
+
+  return Math.max(10, Math.min(30, base));
+}
+
+// Generate quiz questions from user's top skills AND specialty
+export function generateSkillQuiz(
+  skills: string[],
+  specialty: string = "",
+  level: string = "Beginner"
+): QuizQuestion[] {
+  // Collect all source keys (skills + specialty)
+  const sourceKeys: string[] = [];
+  const seenKeys = new Set<string>();
+
+  // Add specialty as a source
+  if (specialty) {
+    const specialtyKey = matchSkillToKey(specialty);
+    if (specialtyKey && !seenKeys.has(specialtyKey)) {
+      sourceKeys.push(specialtyKey);
+      seenKeys.add(specialtyKey);
     }
   }
-  
-  // If we got fewer than 10, pad with more from matched skills
-  if (allQuestions.length < 10) {
-    for (const skill of skills) {
-      const matchedKey = matchSkillToKey(skill);
-      if (matchedKey && skillQuestionBank[matchedKey]) {
-        const existing = new Set(allQuestions.map(q => q.question));
-        for (const q of skillQuestionBank[matchedKey]) {
-          if (!existing.has(q.question) && allQuestions.length < 10) {
-            allQuestions.push(q);
-            existing.add(q.question);
-          }
+
+  // Add each skill as a source
+  for (const skill of skills) {
+    const key = matchSkillToKey(skill);
+    if (key && !seenKeys.has(key)) {
+      sourceKeys.push(key);
+      seenKeys.add(key);
+    }
+  }
+
+  const totalSources = sourceKeys.length || 1;
+  const target = getTargetCount(skills.length, level);
+  const perSource = Math.max(3, Math.ceil(target / totalSources));
+
+  const allQuestions: QuizQuestion[] = [];
+  const usedQuestions = new Set<string>();
+
+  // First pass: even distribution
+  for (const key of sourceKeys) {
+    const pool = shuffle(skillQuestionBank[key] || []);
+    let added = 0;
+    for (const q of pool) {
+      if (!usedQuestions.has(q.question) && added < perSource) {
+        allQuestions.push(q);
+        usedQuestions.add(q.question);
+        added++;
+      }
+    }
+  }
+
+  // Second pass: fill to target from all sources
+  if (allQuestions.length < target) {
+    for (const key of sourceKeys) {
+      for (const q of shuffle(skillQuestionBank[key] || [])) {
+        if (!usedQuestions.has(q.question) && allQuestions.length < target) {
+          allQuestions.push(q);
+          usedQuestions.add(q.question);
         }
       }
     }
   }
-  
-  // If still not enough (unrecognised skills), use a generic fallback
+
+  // Fallback if nothing matched
   if (allQuestions.length === 0) {
-    // Return communication questions as absolute fallback
-    return skillQuestionBank["communication"].slice(0, 10);
+    return shuffle(skillQuestionBank["communication"]).slice(0, 10);
   }
-  
-  return allQuestions.slice(0, 10);
+
+  return shuffle(allQuestions).slice(0, target);
 }
 
 export default skillQuestionBank;
