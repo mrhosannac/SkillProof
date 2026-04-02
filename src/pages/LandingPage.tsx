@@ -27,8 +27,8 @@ const roadmap = [
   {
     phase: "Phase 1 — MVP",
     badge: "Live Now",
-    badgeClass: "bg-primary/15 text-primary border-primary/30",
-    cardClass: "border-primary/40 shadow-[0_0_20px_-4px_hsl(153,100%,26%,0.25)]",
+    badgeClass: "bg-primary/10 text-primary border-primary/30",
+    cardClass: "border-primary/40 ring-2 ring-primary/10",
     items: [
       "AI-powered skills assessment quiz",
       "Personalized skill gap analysis",
@@ -42,7 +42,7 @@ const roadmap = [
   {
     phase: "Phase 2 — Growth",
     badge: "Coming Soon",
-    badgeClass: "bg-blue-500/15 text-blue-600 border-blue-500/30",
+    badgeClass: "bg-blue-500/10 text-blue-600 border-blue-500/30",
     cardClass: "border-border",
     items: [
       "SkillProof Badge — shareable digital certificate for LinkedIn",
@@ -55,7 +55,7 @@ const roadmap = [
   {
     phase: "Phase 3 — Scale",
     badge: "In Vision",
-    badgeClass: "bg-purple-500/15 text-purple-600 border-purple-500/30",
+    badgeClass: "bg-purple-500/10 text-purple-600 border-purple-500/30",
     cardClass: "border-border",
     items: [
       "Mentorship Matching with senior professionals",
@@ -67,7 +67,7 @@ const roadmap = [
   {
     phase: "Phase 4 — Global",
     badge: "The Big Picture",
-    badgeClass: "bg-orange-500/15 text-orange-600 border-orange-500/30",
+    badgeClass: "bg-accent/10 text-accent border-accent/30",
     cardClass: "border-border",
     items: [
       "Expansion to Ghana, Kenya, South Africa and beyond",
@@ -83,24 +83,24 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Hero */}
-      <section className="flex-1 flex items-center justify-center px-4 py-16 md:py-24">
-        <div className="container max-w-4xl text-center animate-fade-up">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-            🇳🇬 Built for Nigerian Students & Graduates
+      <section className="flex-1 flex items-center justify-center px-4 py-20 md:py-28">
+        <div className="container max-w-3xl text-center animate-fade-up">
+          <div className="inline-block px-5 py-2 rounded-full bg-primary/8 text-primary text-sm font-semibold mb-8 border border-primary/15">
+            Built for Nigerian Students & Graduates
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-foreground leading-tight">
+          <h1 className="text-4xl md:text-6xl font-bold mb-5 text-foreground leading-tight">
             Turn your skills into{" "}
             <TypewriterText
               words={["opportunities", "careers", "success", "impact"]}
               className="text-gradient"
             />
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
             SkillProof helps Nigerian students and graduates assess their skills, close their gaps, and land jobs — powered by AI.
           </p>
           <Button
             size="lg"
-            className="gradient-primary text-primary-foreground text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
+            className="gradient-primary text-primary-foreground text-base px-10 py-6 rounded-xl"
             onClick={() => navigate("/onboarding")}
           >
             Get Started — It's Free
@@ -110,19 +110,19 @@ const LandingPage = () => {
       </section>
 
       {/* Features */}
-      <section className="px-4 py-16 bg-card">
+      <section className="px-4 py-20">
         <div className="container max-w-4xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-foreground">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-12 text-foreground">
             Everything you need to launch your career
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {features.map((f, i) => (
               <div
                 key={f.title}
-                className="card-elevated flex gap-4 items-start animate-scale-in hover:scale-[1.02] transition-transform"
+                className="card-elevated flex gap-4 items-start animate-scale-in hover:scale-[1.01] transition-transform duration-200"
                 style={{ animationDelay: `${i * 100}ms`, animationFillMode: "both" }}
               >
-                <div className="p-3 rounded-lg bg-primary/10 shrink-0">
+                <div className="p-3 rounded-xl bg-primary/8 shrink-0">
                   <f.icon className="h-6 w-6 text-primary" />
                 </div>
                 <div>
@@ -136,19 +136,19 @@ const LandingPage = () => {
       </section>
 
       {/* How It Works */}
-      <section className="px-4 py-16">
+      <section className="px-4 py-20 bg-card">
         <div className="container max-w-4xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-foreground">How It Works</h2>
-          <p className="text-center text-muted-foreground mb-10">Three simple steps to career readiness</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 text-foreground">How It Works</h2>
+          <p className="text-center text-muted-foreground mb-12">Three simple steps to career readiness</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {steps.map((s, i) => (
               <div key={s.title} className="text-center animate-fade-up" style={{ animationDelay: `${i * 150}ms`, animationFillMode: "both" }}>
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <s.icon className="h-8 w-8 text-primary" />
+                <div className="w-16 h-16 rounded-2xl bg-primary/8 flex items-center justify-center mx-auto mb-5">
+                  <s.icon className="h-7 w-7 text-primary" />
                 </div>
-                <div className="text-xs font-bold text-primary mb-2">STEP {i + 1}</div>
+                <div className="text-xs font-bold text-primary mb-2 tracking-wider">STEP {i + 1}</div>
                 <h3 className="font-semibold text-foreground mb-2">{s.title}</h3>
-                <p className="text-sm text-muted-foreground">{s.desc}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -156,13 +156,13 @@ const LandingPage = () => {
       </section>
 
       {/* Stats Bar */}
-      <section className="px-4 py-14 bg-foreground">
+      <section className="px-4 py-16 bg-foreground">
         <div className="container max-w-5xl">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
             {stats.map((s) => (
               <div key={s.label}>
-                <div className="text-4xl md:text-5xl font-extrabold text-primary mb-2">{s.value}</div>
-                <p className="text-sm text-background/70 font-medium">{s.label}</p>
+                <div className="text-4xl md:text-5xl font-bold text-primary mb-3">{s.value}</div>
+                <p className="text-sm text-background/60 font-medium leading-relaxed">{s.label}</p>
               </div>
             ))}
           </div>
@@ -170,18 +170,18 @@ const LandingPage = () => {
       </section>
 
       {/* Product Roadmap */}
-      <section className="px-4 py-16 bg-card">
+      <section className="px-4 py-20">
         <div className="container max-w-6xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-2 text-foreground">Where SkillProof Is Headed</h2>
-          <p className="text-center text-muted-foreground mb-12">We're just getting started — here's what's coming next.</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 text-foreground">Where SkillProof Is Headed</h2>
+          <p className="text-center text-muted-foreground mb-14">We're just getting started — here's what's coming next.</p>
 
           {/* Timeline connector (desktop) */}
-          <div className="hidden md:block relative mb-8">
+          <div className="hidden md:block relative mb-10">
             <div className="absolute top-4 left-0 right-0 h-0.5 bg-border" />
             <div className="flex justify-between relative">
               {roadmap.map((_, i) => (
                 <div key={i} className="flex-1 flex justify-center">
-                  <div className={`w-3 h-3 rounded-full relative z-10 ${i === 0 ? "bg-primary ring-4 ring-primary/20" : "bg-muted-foreground/30"}`} />
+                  <div className={`w-3.5 h-3.5 rounded-full relative z-10 ${i === 0 ? "bg-primary ring-4 ring-primary/15" : "bg-muted-foreground/20"}`} />
                 </div>
               ))}
             </div>
@@ -191,16 +191,16 @@ const LandingPage = () => {
             {roadmap.map((r, i) => (
               <div
                 key={r.phase}
-                className={`rounded-xl border p-5 bg-card transition-all ${r.cardClass} ${i === 0 ? "md:scale-[1.03]" : ""}`}
+                className={`card-elevated transition-all duration-200 ${r.cardClass} ${i === 0 ? "md:scale-[1.03]" : ""}`}
               >
-                <Badge variant="outline" className={`mb-3 text-[10px] font-bold uppercase tracking-wider ${r.badgeClass}`}>
+                <Badge variant="outline" className={`mb-4 text-[10px] font-bold uppercase tracking-wider rounded-full px-3 py-1 ${r.badgeClass}`}>
                   {r.badge}
                 </Badge>
                 <h3 className="font-bold text-foreground text-sm mb-3">{r.phase}</h3>
-                <ul className="space-y-1.5">
+                <ul className="space-y-2">
                   {r.items.map((item) => (
-                    <li key={item} className="flex gap-2 text-xs text-muted-foreground">
-                      <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${i === 0 ? "text-primary" : "text-muted-foreground/40"}`} />
+                    <li key={item} className="flex gap-2 text-xs text-muted-foreground leading-relaxed">
+                      <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${i === 0 ? "text-primary" : "text-muted-foreground/30"}`} />
                       {item}
                     </li>
                   ))}
@@ -212,7 +212,7 @@ const LandingPage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="px-4 py-6 text-center border-t border-border">
+      <footer className="px-4 py-8 text-center border-t border-border">
         <p className="text-sm text-muted-foreground">Built by Obinna Hosanna Chinaecherem</p>
       </footer>
     </div>

@@ -10,32 +10,31 @@ import PageTransition from "@/components/PageTransition";
 import AILoadingScreen from "@/components/AILoadingScreen";
 
 const QuizStepTracker = ({ current, total }: { current: number; total: number }) => {
-  // Show at most 15 dots to avoid overflow
   const showDots = total <= 15;
   if (!showDots) {
     return (
-      <div className="text-center text-xs font-medium text-muted-foreground mb-4">
+      <div className="text-center text-xs font-medium text-muted-foreground mb-5">
         Question {current + 1} of {total}
       </div>
     );
   }
   return (
-    <div className="flex items-center justify-center gap-0 mb-4 px-2 flex-wrap">
+    <div className="flex items-center justify-center gap-0 mb-5 px-2 flex-wrap">
       {Array.from({ length: total }, (_, i) => (
         <div key={i} className="flex items-center">
           <div
-            className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all ${
+            className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all duration-200 ${
               i < current
-                ? "bg-primary/20 text-primary"
+                ? "bg-primary/15 text-primary"
                 : i === current
-                ? "bg-primary text-primary-foreground ring-2 ring-primary/20"
+                ? "bg-primary text-primary-foreground ring-2 ring-primary/15"
                 : "bg-muted text-muted-foreground"
             }`}
           >
             {i < current ? <CheckCircle2 className="h-3 w-3" /> : i + 1}
           </div>
           {i < total - 1 && (
-            <div className={`w-4 h-px ${i < current ? "bg-primary/30" : "bg-border"}`} />
+            <div className={`w-4 h-px ${i < current ? "bg-primary/25" : "bg-border"}`} />
           )}
         </div>
       ))}
@@ -109,8 +108,8 @@ const QuizPage = () => {
         <div className="min-h-screen flex items-center justify-center px-4">
           <Confetti />
           <div className="text-center animate-scale-in">
-            <div className="text-6xl mb-4">🎉</div>
-            <h2 className="text-3xl font-extrabold text-foreground mb-2">Quiz Complete!</h2>
+            <CheckCircle2 className="h-16 w-16 text-primary mx-auto mb-4" />
+            <h2 className="text-3xl font-bold text-foreground mb-2">Quiz Complete!</h2>
             <p className="text-lg text-muted-foreground mb-2">Great job, {user.fullName}!</p>
           </div>
         </div>
@@ -123,7 +122,7 @@ const QuizPage = () => {
       <div className="min-h-screen flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-lg">
           <div className="mb-6">
-            <div className="flex justify-between items-center mb-2">
+            <div className="flex justify-between items-center mb-3">
               <span className="text-sm font-medium text-muted-foreground">Question {current + 1} of {questions.length}</span>
               <span className="text-sm font-semibold text-primary">{user.topSkills.join(", ")}</span>
             </div>
@@ -133,21 +132,21 @@ const QuizPage = () => {
           <div className="card-elevated animate-scale-in" key={current}>
             <QuizStepTracker current={current} total={questions.length} />
 
-            <h2 className="text-lg font-semibold text-foreground mb-5">{q.question}</h2>
+            <h2 className="text-lg font-semibold text-foreground mb-6">{q.question}</h2>
             <div className="space-y-3">
               {q.options.map((opt, i) => (
                 <button
                   key={i}
                   onClick={() => setSelected(i)}
-                  className={`w-full text-left p-4 rounded-lg border-2 transition-all text-sm font-medium ${
+                  className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 text-sm font-medium ${
                     selected === i
-                      ? "border-primary bg-primary/5 text-foreground scale-[1.02]"
-                      : "border-border hover:border-primary/30 text-foreground"
+                      ? "border-primary bg-primary/5 text-foreground"
+                      : "border-border hover:border-primary/25 text-foreground"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
-                      selected === i ? "border-primary bg-primary" : "border-muted-foreground/30"
+                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
+                      selected === i ? "border-primary bg-primary" : "border-muted-foreground/25"
                     }`}>
                       {selected === i && <CheckCircle2 className="h-3 w-3 text-primary-foreground" />}
                     </div>
