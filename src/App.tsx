@@ -24,16 +24,18 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Navbar />
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/onboarding" element={<OnboardingPage />} />
-            <Route path="/quiz" element={<QuizPage />} />
-            <Route path="/results" element={<ResultsPage />} />
-            <Route path="/cv" element={<CVGeneratorPage />} />
-            <Route path="/interview" element={<MockInterviewPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <main className="pb-20 md:pb-0">
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/onboarding" element={<OnboardingPage />} />
+              <Route path="/quiz" element={<QuizPage />} />
+              <Route path="/results" element={<ResultsPage />} />
+              <Route path="/cv" element={<CVGeneratorPage />} />
+              <Route path="/interview" element={<MockInterviewPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
         </BrowserRouter>
       </AppProvider>
     </TooltipProvider>
