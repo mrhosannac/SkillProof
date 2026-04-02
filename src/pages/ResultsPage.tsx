@@ -29,50 +29,50 @@ const ResultsPage = () => {
   ).slice(0, 5);
 
   const scoreLabel = score >= 80 ? "Excellent!" : score >= 60 ? "Good foundation" : score >= 40 ? "Room to grow" : "Let's build you up";
-  const scoreColor = score >= 80 ? "text-primary" : score >= 60 ? "text-success" : score >= 40 ? "text-accent" : "text-destructive";
+  const scoreColor = score >= 80 ? "text-primary" : score >= 60 ? "text-success" : score >= 40 ? "text-warning" : "text-destructive";
 
   return (
     <PageTransition>
       <div className="min-h-screen px-4 py-10">
         <div className="container max-w-2xl">
-          <h1 className="text-2xl font-bold text-foreground text-center mb-10">Your SkillProof Report</h1>
+          <h1 className="text-2xl font-bold text-foreground text-center mb-8">Your SkillProof Report</h1>
 
           {/* Score Card */}
           <div className="card-elevated text-center mb-6">
-            <Award className="h-12 w-12 text-accent mx-auto mb-4" />
+            <Award className="h-12 w-12 text-primary mx-auto mb-3 animate-bounce" />
             <h2 className="text-lg font-semibold text-foreground mb-2">Your Skill Score</h2>
-            <div className={`text-5xl font-bold mb-1 ${scoreColor}`}>
+            <div className={`text-5xl font-extrabold mb-1 ${scoreColor}`}>
               <AnimatedCounter target={score} duration={2000} suffix="/100" />
             </div>
             <p className="text-muted-foreground">{scoreLabel}</p>
-            <Progress value={score} className="mt-5 h-3" />
+            <Progress value={score} className="mt-4 h-3" />
           </div>
 
           {/* Skill Gaps */}
           <div className="card-elevated mb-6">
             <div className="flex items-center gap-2 mb-4">
-              <AlertTriangle className="h-5 w-5 text-accent" />
+              <AlertTriangle className="h-5 w-5 text-warning" />
               <h2 className="text-lg font-semibold text-foreground">Skill Gap Analysis</h2>
             </div>
-            <p className="text-sm text-muted-foreground mb-5">
+            <p className="text-sm text-muted-foreground mb-4">
               Employers hiring <strong>{user.specialty}</strong> specialists expect these skills:
             </p>
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className="flex flex-wrap gap-2 mb-4">
               {data.employerSkills.slice(0, 8).map((s) => {
                 const hasIt = userSkillsLower.some((us) => s.toLowerCase().includes(us) || us.includes(s.toLowerCase()));
                 return (
                   <Tooltip key={s}>
                     <TooltipTrigger asChild>
                       <button
-                        className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all duration-200 hover:scale-105 ${
-                          hasIt ? "bg-primary/8 text-primary" : "bg-destructive/8 text-destructive"
+                        className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer transition-all hover:scale-105 active:scale-95 ${
+                          hasIt ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"
                         }`}
                       >
                         {hasIt ? "✓" : "✗"} {s}
                       </button>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="max-w-xs text-xs">
-                      <p className="font-semibold mb-1">{hasIt ? "You have this!" : "Skill gap detected"}</p>
+                      <p className="font-semibold mb-1">{hasIt ? "✅ You have this!" : "⚠️ Skill gap detected"}</p>
                       <p>{hasIt ? `Great — ${s} is valued by employers.` : `${s} is actively sought by employers hiring ${user.specialty} specialists.`}</p>
                     </TooltipContent>
                   </Tooltip>
@@ -92,10 +92,10 @@ const ResultsPage = () => {
               <BookOpen className="h-5 w-5 text-primary" />
               <h2 className="text-lg font-semibold text-foreground">Learning Roadmap</h2>
             </div>
-            <p className="text-sm text-muted-foreground mb-5">Free resources to close your skill gaps:</p>
+            <p className="text-sm text-muted-foreground mb-4">Free resources to close your skill gaps:</p>
             {Object.entries(data.resources).slice(0, 3).map(([skill, resources]) => (
-              <div key={skill} className="mb-5 last:mb-0">
-                <h3 className="font-semibold text-foreground text-sm mb-2">{skill}</h3>
+              <div key={skill} className="mb-4 last:mb-0">
+                <h3 className="font-medium text-foreground text-sm mb-2">{skill}</h3>
                 <div className="space-y-2">
                   {resources.map((r) => (
                     <a
@@ -103,10 +103,10 @@ const ResultsPage = () => {
                       href={r.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 rounded-xl bg-secondary hover:bg-muted transition-colors duration-200 text-sm"
+                      className="flex items-center justify-between p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-sm"
                     >
                       <span className="text-foreground font-medium">{r.name}</span>
-                      <span className="flex items-center gap-1 text-primary text-xs font-medium">
+                      <span className="flex items-center gap-1 text-primary text-xs">
                         {r.platform} <ExternalLink className="h-3 w-3" />
                       </span>
                     </a>

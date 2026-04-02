@@ -41,7 +41,7 @@ const CVGeneratorPage = () => {
     const html2pdf = (await import("html2pdf.js")).default;
     html2pdf()
       .set({
-        margin: [0.394, 0.394, 0.394, 0.394],
+        margin: [0.394, 0.394, 0.394, 0.394], // ~1cm
         filename: `${user.fullName.replace(/\s+/g, "_")}_CV.pdf`,
         image: { type: "jpeg", quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
@@ -57,7 +57,7 @@ const CVGeneratorPage = () => {
       <div className="min-h-screen px-4 py-6">
         <div className="container max-w-7xl">
           {/* Header */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-6">
             <div className="inline-flex items-center gap-2 mb-2">
               <FileText className="h-6 w-6 text-primary" />
               <h1 className="text-2xl font-bold text-foreground">CV Builder</h1>
@@ -68,21 +68,19 @@ const CVGeneratorPage = () => {
           </div>
 
           {/* Mobile tab toggle */}
-          <div className="flex lg:hidden mb-4 bg-muted rounded-xl p-1">
+          <div className="flex lg:hidden mb-4 bg-muted rounded-lg p-1">
             <button
-              className={`flex-1 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-                activeTab === "form" ? "bg-card text-foreground" : "text-muted-foreground"
+              className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${
+                activeTab === "form" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
               }`}
-              style={activeTab === "form" ? { boxShadow: '0 1px 4px rgba(0,0,0,0.06)' } : {}}
               onClick={() => setActiveTab("form")}
             >
               Edit
             </button>
             <button
-              className={`flex-1 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-                activeTab === "preview" ? "bg-card text-foreground" : "text-muted-foreground"
+              className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${
+                activeTab === "preview" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"
               }`}
-              style={activeTab === "preview" ? { boxShadow: '0 1px 4px rgba(0,0,0,0.06)' } : {}}
               onClick={() => setActiveTab("preview")}
             >
               Preview

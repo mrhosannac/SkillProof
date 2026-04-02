@@ -11,12 +11,12 @@ interface CVPreviewProps {
 
 const A4_WIDTH = 794;
 const A4_HEIGHT = 1123;
-const MARGIN = 38;
+const MARGIN = 38; // ~1cm at 96dpi
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
   <div className="mt-5 mb-2">
-    <h2 style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#111", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{children}</h2>
-    <div style={{ height: 1, marginTop: 4, backgroundColor: "rgba(0,0,0,0.15)" }} />
+    <h2 className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "#111" }}>{children}</h2>
+    <div className="h-px mt-1" style={{ backgroundColor: "rgba(0,0,0,0.2)" }} />
   </div>
 );
 
@@ -68,7 +68,7 @@ const CVPreview = ({ data, field, previewRef }: CVPreviewProps) => {
             padding: MARGIN,
             backgroundColor: "white",
             color: "#111",
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontFamily: "'Inter', sans-serif",
             fontSize: 13,
             lineHeight: 1.6,
             ...textStyle,
@@ -93,6 +93,7 @@ const CVPreview = ({ data, field, previewRef }: CVPreviewProps) => {
       {Array.from({ length: pageCount }, (_, pageIdx) => (
         <div
           key={pageIdx}
+          className="shadow-lg border border-border/30 rounded-sm"
           style={{
             width: A4_WIDTH,
             height: A4_HEIGHT,
@@ -100,20 +101,18 @@ const CVPreview = ({ data, field, previewRef }: CVPreviewProps) => {
             overflow: "hidden",
             position: "relative",
             flexShrink: 0,
-            borderRadius: 8,
-            boxShadow: '0 2px 16px rgba(0,0,0,0.08)',
           }}
         >
           <div
             ref={pageIdx === 0 ? contentRef : undefined}
             style={{
               position: pageIdx === 0 ? "relative" : "absolute",
-              top: 0,
+              top: pageIdx === 0 ? 0 : 0,
               left: 0,
               width: A4_WIDTH,
               padding: MARGIN,
               color: "#111",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "'Inter', sans-serif",
               fontSize: 13,
               lineHeight: 1.6,
               transform: pageIdx > 0 ? `translateY(-${pageIdx * usableHeight}px)` : undefined,
@@ -159,14 +158,14 @@ const CVContent = ({
   <>
     {/* Header */}
     <div className="text-center mb-1" style={textStyle}>
-      <h1 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.01em", color: "#111", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>
+      <h1 className="text-2xl font-bold tracking-tight" style={{ color: "#111", ...textStyle }}>
         {header.fullName || "Your Name"}
       </h1>
       {header.roleTitle && (
-        <p style={{ fontSize: 13, fontWeight: 600, marginTop: 2, color: "#008751", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{header.roleTitle}</p>
+        <p className="text-sm font-medium mt-0.5" style={{ color: "hsl(153,100%,26%)", ...textStyle }}>{header.roleTitle}</p>
       )}
       {contactParts.length > 0 && (
-        <p style={{ fontSize: 11, marginTop: 6, color: "#888", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{contactParts.join("  |  ")}</p>
+        <p className="text-[11px] mt-1.5" style={{ color: "#888", ...textStyle }}>{contactParts.join("  |  ")}</p>
       )}
     </div>
 
@@ -174,7 +173,7 @@ const CVContent = ({
     {data.summary && (
       <>
         <SectionHeading>Professional Summary</SectionHeading>
-        <p style={{ fontSize: 12.5, color: "#444", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{data.summary}</p>
+        <p className="text-[12.5px]" style={{ color: "#444", ...textStyle }}>{data.summary}</p>
       </>
     )}
 
@@ -182,11 +181,11 @@ const CVContent = ({
     {hasSkills && (
       <>
         <SectionHeading>{labels.skillsHeading}</SectionHeading>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 24px" }}>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-1">
           {data.skillCategories.filter((c) => c.name && c.skills).map((cat, i) => (
-            <div key={i} style={{ display: "flex", fontSize: 12, minWidth: 0 }}>
-              <span style={{ fontWeight: 600, marginRight: 6, whiteSpace: "nowrap", flexShrink: 0, color: "#333", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{cat.name}:</span>
-              <span style={{ color: "#666", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{cat.skills}</span>
+            <div key={i} className="flex text-[12px]" style={{ minWidth: 0 }}>
+              <span className="font-semibold mr-1.5 whitespace-nowrap shrink-0" style={{ color: "#333" }}>{cat.name}:</span>
+              <span style={{ color: "#666", ...textStyle }}>{cat.skills}</span>
             </div>
           ))}
         </div>
@@ -198,22 +197,22 @@ const CVContent = ({
       <>
         <SectionHeading>{labels.experienceHeading}</SectionHeading>
         {data.workExperience.filter((e) => e.jobTitle || e.company).map((exp, i) => (
-          <div key={i} style={{ marginBottom: 12, ...textStyle }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, minWidth: 0 }}>
-              <p style={{ fontSize: 12.5, minWidth: 0, flex: 1, ...textStyle }}>
-                <span style={{ fontWeight: 700, color: "#111", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{exp.jobTitle}</span>
-                {exp.company && <span style={{ color: "#666", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{" — "}{exp.company}</span>}
-                {exp.location && <span style={{ color: "#999", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>, {exp.location}</span>}
+          <div key={i} className="mb-3" style={textStyle}>
+            <div className="flex justify-between items-baseline gap-2" style={{ minWidth: 0 }}>
+              <p className="text-[12.5px] min-w-0 flex-1" style={textStyle}>
+                <span className="font-bold" style={{ color: "#111" }}>{exp.jobTitle}</span>
+                {exp.company && <span style={{ color: "#666" }}>{" — "}{exp.company}</span>}
+                {exp.location && <span style={{ color: "#999" }}>, {exp.location}</span>}
               </p>
               {(exp.startDate || exp.endDate) && (
-                <span style={{ fontSize: 11, whiteSpace: "nowrap", flexShrink: 0, color: "#999", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                <span className="text-[11px] whitespace-nowrap shrink-0" style={{ color: "#999" }}>
                   {exp.startDate}{exp.endDate && ` – ${exp.endDate}`}
                 </span>
               )}
             </div>
-            <ul style={{ listStyleType: "disc", marginLeft: 16, marginTop: 4 }}>
+            <ul className="list-disc ml-4 mt-1 space-y-0.5">
               {exp.achievements.filter(Boolean).map((ach, j) => (
-                <li key={j} style={{ fontSize: 12, color: "#444", marginBottom: 2, fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{ach}</li>
+                <li key={j} className="text-[12px]" style={{ color: "#444", ...textStyle }}>{ach}</li>
               ))}
             </ul>
           </div>
@@ -226,14 +225,14 @@ const CVContent = ({
       <>
         <SectionHeading>{labels.projectsHeading}</SectionHeading>
         {data.projects.filter((p) => p.title).map((proj, i) => (
-          <div key={i} style={{ marginBottom: 12, ...textStyle }}>
-            <p style={{ fontSize: 12.5, ...textStyle }}>
-              <span style={{ fontWeight: 700, color: "#111", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{proj.title}</span>
+          <div key={i} className="mb-3" style={textStyle}>
+            <p className="text-[12.5px]" style={textStyle}>
+              <span className="font-bold" style={{ color: "#111" }}>{proj.title}</span>
             </p>
-            {proj.tools && <p style={{ fontSize: 11, fontStyle: "italic", color: "#999", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{proj.tools}</p>}
-            <ul style={{ listStyleType: "disc", marginLeft: 16, marginTop: 2 }}>
-              {proj.description && <li style={{ fontSize: 12, color: "#444", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{proj.description}</li>}
-              {proj.keyResult && <li style={{ fontSize: 12, fontWeight: 500, color: "#444", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{proj.keyResult}</li>}
+            {proj.tools && <p className="text-[11px] italic" style={{ color: "#999", ...textStyle }}>{proj.tools}</p>}
+            <ul className="list-disc ml-4 mt-0.5 space-y-0.5">
+              {proj.description && <li className="text-[12px]" style={{ color: "#444", ...textStyle }}>{proj.description}</li>}
+              {proj.keyResult && <li className="text-[12px] font-medium" style={{ color: "#444", ...textStyle }}>{proj.keyResult}</li>}
             </ul>
           </div>
         ))}
@@ -244,18 +243,18 @@ const CVContent = ({
     {hasEducation && (
       <>
         <SectionHeading>Education</SectionHeading>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, minWidth: 0 }}>
-          <p style={{ fontSize: 12.5, minWidth: 0, flex: 1, ...textStyle }}>
-            <span style={{ fontWeight: 700, color: "#111", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{data.education.degree}</span>
-            {data.education.institution && <span style={{ color: "#666", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{" — "}{data.education.institution}</span>}
-            {data.education.location && <span style={{ color: "#999", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>, {data.education.location}</span>}
+        <div className="flex justify-between items-baseline gap-2" style={{ minWidth: 0 }}>
+          <p className="text-[12.5px] min-w-0 flex-1" style={textStyle}>
+            <span className="font-bold" style={{ color: "#111" }}>{data.education.degree}</span>
+            {data.education.institution && <span style={{ color: "#666" }}>{" — "}{data.education.institution}</span>}
+            {data.education.location && <span style={{ color: "#999" }}>, {data.education.location}</span>}
           </p>
           {data.education.graduationYear && (
-            <span style={{ fontSize: 11, whiteSpace: "nowrap", flexShrink: 0, color: "#999", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{data.education.graduationYear}</span>
+            <span className="text-[11px] whitespace-nowrap shrink-0" style={{ color: "#999" }}>{data.education.graduationYear}</span>
           )}
         </div>
         {data.education.coursework && (
-          <p style={{ fontSize: 11, marginTop: 2, color: "#888", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>Relevant Coursework: {data.education.coursework}</p>
+          <p className="text-[11px] mt-0.5" style={{ color: "#888", ...textStyle }}>Relevant Coursework: {data.education.coursework}</p>
         )}
       </>
     )}
@@ -264,10 +263,10 @@ const CVContent = ({
     {hasCertifications && (
       <>
         <SectionHeading>Certifications</SectionHeading>
-        <ul style={{ listStyleType: "disc", marginLeft: 16 }}>
+        <ul className="list-disc ml-4 space-y-0.5">
           {data.certifications.filter((c) => c.name).map((cert, i) => (
-            <li key={i} style={{ fontSize: 12, color: "#444", marginBottom: 2, fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>
-              <span style={{ fontWeight: 500 }}>{cert.name}</span>
+            <li key={i} className="text-[12px]" style={{ color: "#444", ...textStyle }}>
+              <span className="font-medium">{cert.name}</span>
               {cert.issuingBody && <span style={{ color: "#888" }}> — {cert.issuingBody}</span>}
               {cert.year && <span style={{ color: "#999" }}> ({cert.year})</span>}
             </li>
@@ -280,7 +279,7 @@ const CVContent = ({
     {data.toolsTechnologies && (
       <>
         <SectionHeading>Tools & Technologies</SectionHeading>
-        <p style={{ fontSize: 12, color: "#666", fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>{data.toolsTechnologies}</p>
+        <p className="text-[12px]" style={{ color: "#666", ...textStyle }}>{data.toolsTechnologies}</p>
       </>
     )}
 
@@ -288,10 +287,10 @@ const CVContent = ({
     {hasAwards && (
       <>
         <SectionHeading>Awards, Leadership & Memberships</SectionHeading>
-        <ul style={{ listStyleType: "disc", marginLeft: 16 }}>
+        <ul className="list-disc ml-4 space-y-0.5">
           {data.awards.filter((a) => a.description).map((award, i) => (
-            <li key={i} style={{ fontSize: 12, color: "#444", marginBottom: 2, fontFamily: "'Plus Jakarta Sans', sans-serif", ...textStyle }}>
-              <span style={{ fontWeight: 500, color: "#888" }}>[{award.type}]</span> {award.description}
+            <li key={i} className="text-[12px]" style={{ color: "#444", ...textStyle }}>
+              <span className="font-medium" style={{ color: "#888" }}>[{award.type}]</span> {award.description}
             </li>
           ))}
         </ul>

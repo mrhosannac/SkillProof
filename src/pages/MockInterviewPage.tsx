@@ -107,7 +107,7 @@ const MockInterviewPage = () => {
         setMessages((prev) => [
           ...prev,
           feedback,
-          { role: "interviewer", text: `Great job completing the interview, ${user.fullName}!\n\nYour Interview Readiness Score: ${score}/10\n\n${score >= 7 ? "You're well-prepared! Keep practicing and you'll ace real interviews." : "You have potential! Focus on structuring your answers better and practicing more. You've got this!"}\n\nRemember: Every interview is a learning opportunity. Nigerian employers value authenticity and passion — show them yours!` },
+          { role: "interviewer", text: `Great job completing the interview, ${user.fullName}! 🎉\n\nYour Interview Readiness Score: ${score}/10\n\n${score >= 7 ? "You're well-prepared! Keep practicing and you'll ace real interviews." : "You have potential! Focus on structuring your answers better and practicing more. You've got this!"}\n\nRemember: Every interview is a learning opportunity. Nigerian employers value authenticity and passion — show them yours!` },
         ]);
         setFinished(true);
       } else {
@@ -123,16 +123,14 @@ const MockInterviewPage = () => {
       <div className="min-h-screen flex flex-col px-4 py-10">
         <div className="container max-w-2xl flex-1 flex flex-col">
           <h1 className="text-2xl font-bold text-foreground text-center mb-2">Mock Interview</h1>
-          <p className="text-center text-muted-foreground mb-8">Practice with an AI Nigerian recruiter</p>
+          <p className="text-center text-muted-foreground mb-6">Practice with an AI Nigerian recruiter</p>
 
           {!started ? (
             <div className="flex-1 flex items-center justify-center">
               <div className="card-elevated text-center max-w-sm animate-scale-in">
-                <div className="w-16 h-16 rounded-2xl bg-primary/8 flex items-center justify-center mx-auto mb-5">
-                  <Bot className="h-8 w-8 text-primary" />
-                </div>
+                <Bot className="h-16 w-16 text-primary mx-auto mb-4" />
                 <h2 className="text-lg font-semibold text-foreground mb-2">Ready for your interview?</h2>
-                <p className="text-sm text-muted-foreground mb-6">I'll ask you 5 questions relevant to {user.fieldOfInterest} roles in Nigeria. Answer naturally!</p>
+                <p className="text-sm text-muted-foreground mb-4">I'll ask you 5 questions relevant to {user.fieldOfInterest} roles in Nigeria. Answer naturally!</p>
                 <Button className="gradient-primary text-primary-foreground" onClick={startInterview}>
                   Start Interview
                 </Button>
@@ -142,21 +140,21 @@ const MockInterviewPage = () => {
             <>
               <div className="flex-1 overflow-y-auto space-y-3 mb-4 max-h-[60vh]">
                 {messages.map((msg, i) => (
-                  <div key={i} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"} animate-fade-up`} style={{ animationDelay: "0ms" }}>
+                  <div key={i} className={`flex gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"} animate-fade-up`} style={{ animationDelay: "0ms" }}>
                     {msg.role === "interviewer" && (
-                      <div className="w-9 h-9 rounded-xl bg-primary/8 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                         <Bot className="h-4 w-4 text-primary" />
                       </div>
                     )}
-                    <div className={`max-w-[80%] p-4 rounded-2xl text-sm whitespace-pre-line ${
+                    <div className={`max-w-[80%] p-3 rounded-xl text-sm whitespace-pre-line ${
                       msg.role === "user"
-                        ? "bg-primary text-primary-foreground rounded-br-md"
-                        : "bg-secondary text-secondary-foreground rounded-bl-md"
+                        ? "bg-primary text-primary-foreground rounded-br-sm"
+                        : "bg-secondary text-secondary-foreground rounded-bl-sm"
                     }`}>
                       {msg.text}
                     </div>
                     {msg.role === "user" && (
-                      <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
                         <User className="h-4 w-4 text-primary-foreground" />
                       </div>
                     )}
@@ -177,11 +175,11 @@ const MockInterviewPage = () => {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Type your answer..."
                     rows={2}
-                    className="flex-1 rounded-xl"
+                    className="flex-1"
                     disabled={isTyping}
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
                   />
-                  <Button className="gradient-primary text-primary-foreground px-4" onClick={handleSend} disabled={!input.trim() || isTyping}>
+                  <Button className="gradient-primary text-primary-foreground px-3" onClick={handleSend} disabled={!input.trim() || isTyping}>
                     <Send className="h-4 w-4" />
                   </Button>
                 </div>
