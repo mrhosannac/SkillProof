@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/context/AppContext";
+
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, Bot, User, ArrowRight } from "lucide-react";
@@ -60,7 +61,7 @@ const feedbackResponses = [
 
 const MockInterviewPage = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useAppContext();
+  const { user, setUser, saveProgress } = useAppContext();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -104,6 +105,7 @@ const MockInterviewPage = () => {
       if (nextIndex >= questions.length) {
         const score = Math.min(10, Math.max(5, Math.round((user.quizScore || 50) / 12 + Math.random() * 2)));
         setUser((prev) => prev ? { ...prev, interviewScore: score } : prev);
+        saveProgress({ interviewScore: score });
         setMessages((prev) => [
           ...prev,
           feedback,

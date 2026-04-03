@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/context/AppContext";
+
 import { generateSkillQuiz } from "@/data/skillQuizData";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -45,7 +46,7 @@ const QuizStepTracker = ({ current, total }: { current: number; total: number })
 
 const QuizPage = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useAppContext();
+  const { user, setUser, saveProgress } = useAppContext();
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -73,7 +74,7 @@ const QuizPage = () => {
         (newAnswers.reduce((acc, ans, i) => acc + (ans === questions[i].correctIndex ? 1 : 0), 0) / questions.length) * 100
       );
       setUser((prev) => prev ? { ...prev, quizScore: score, quizAnswers: newAnswers } : prev);
-      setShowCelebration(true);
+      saveProgress({ quizScore: score, quizAnswers: newAnswers });
       setTimeout(() => {
         setShowCelebration(false);
         setShowAnalysing(true);

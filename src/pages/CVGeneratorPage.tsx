@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/context/AppContext";
+
 import { Button } from "@/components/ui/button";
 import { Download, Copy, ArrowRight, CheckCircle2, FileText } from "lucide-react";
 import { toast } from "sonner";
@@ -12,7 +13,7 @@ import type { CVData } from "@/types/cv";
 
 const CVGeneratorPage = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useAppContext();
+  const { user, setUser, saveProgress } = useAppContext();
   const cvRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<"form" | "preview">("form");
@@ -35,6 +36,7 @@ const CVGeneratorPage = () => {
 
   const handleDownload = async () => {
     setUser((prev) => (prev ? { ...prev, cvGenerated: true } : prev));
+    saveProgress({ cvGenerated: true });
     const element = cvRef.current;
     if (!element) return;
 
