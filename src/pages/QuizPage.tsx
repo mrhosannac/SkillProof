@@ -45,8 +45,7 @@ const QuizStepTracker = ({ current, total }: { current: number; total: number })
 };
 
 const QuizPage = () => {
-  const navigate = useNavigate();
-  const { user, setUser } = useAppContext();
+  const { user, setUser, saveProgress } = useAppContext();
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
