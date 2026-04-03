@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/context/AppContext";
-import { useAuth } from "@/context/AuthContext";
+
 import { generateSkillQuiz } from "@/data/skillQuizData";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";

@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/context/AppContext";
-import { useAuth } from "@/context/AuthContext";
+
 import { Button } from "@/components/ui/button";
 import { Download, Copy, ArrowRight, CheckCircle2, FileText } from "lucide-react";
 import { toast } from "sonner";
