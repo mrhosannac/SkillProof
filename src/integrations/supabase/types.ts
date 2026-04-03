@@ -14,7 +14,81 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          current_level: string | null
+          field_of_interest: string | null
+          full_name: string | null
+          id: string
+          onboarding_completed: boolean
+          specialty: string | null
+          top_skills: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_level?: string | null
+          field_of_interest?: string | null
+          full_name?: string | null
+          id?: string
+          onboarding_completed?: boolean
+          specialty?: string | null
+          top_skills?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_level?: string | null
+          field_of_interest?: string | null
+          full_name?: string | null
+          id?: string
+          onboarding_completed?: boolean
+          specialty?: string | null
+          top_skills?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_progress: {
+        Row: {
+          created_at: string
+          cv_generated: boolean
+          id: string
+          interview_score: number | null
+          quiz_answers: number[] | null
+          quiz_score: number | null
+          skill_gaps: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          cv_generated?: boolean
+          id?: string
+          interview_score?: number | null
+          quiz_answers?: number[] | null
+          quiz_score?: number | null
+          skill_gaps?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          cv_generated?: boolean
+          id?: string
+          interview_score?: number | null
+          quiz_answers?: number[] | null
+          quiz_score?: number | null
+          skill_gaps?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
