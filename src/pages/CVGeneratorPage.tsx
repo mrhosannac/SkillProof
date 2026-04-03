@@ -36,6 +36,7 @@ const CVGeneratorPage = () => {
 
   const handleDownload = async () => {
     setUser((prev) => (prev ? { ...prev, cvGenerated: true } : prev));
+    saveProgress({ cvGenerated: true });
     const element = cvRef.current;
     if (!element) return;
 
