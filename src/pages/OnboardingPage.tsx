@@ -43,19 +43,21 @@ const OnboardingPage = () => {
     return errs;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setTouched(true);
     const errs = validate();
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
-    setUser({
+    const profile = {
       fullName: fullName.trim(),
       fieldOfInterest: field as FieldOfInterest,
       specialty: specialty.trim(),
       currentLevel: level as CurrentLevel,
       topSkills: skills.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5),
-    });
+    };
+    setUser(profile);
+    await saveProfile(profile);
     navigate("/quiz");
   };
 
