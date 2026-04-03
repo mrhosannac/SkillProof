@@ -73,7 +73,7 @@ const QuizPage = () => {
         (newAnswers.reduce((acc, ans, i) => acc + (ans === questions[i].correctIndex ? 1 : 0), 0) / questions.length) * 100
       );
       setUser((prev) => prev ? { ...prev, quizScore: score, quizAnswers: newAnswers } : prev);
-      setShowCelebration(true);
+      saveProgress({ quizScore: score, quizAnswers: newAnswers });
       setTimeout(() => {
         setShowCelebration(false);
         setShowAnalysing(true);
