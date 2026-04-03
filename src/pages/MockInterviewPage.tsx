@@ -61,7 +61,7 @@ const feedbackResponses = [
 
 const MockInterviewPage = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useAppContext();
+  const { user, setUser, saveProgress } = useAppContext();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [questionIndex, setQuestionIndex] = useState(0);
