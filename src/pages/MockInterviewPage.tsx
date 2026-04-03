@@ -105,6 +105,7 @@ const MockInterviewPage = () => {
       if (nextIndex >= questions.length) {
         const score = Math.min(10, Math.max(5, Math.round((user.quizScore || 50) / 12 + Math.random() * 2)));
         setUser((prev) => prev ? { ...prev, interviewScore: score } : prev);
+        saveProgress({ interviewScore: score });
         setMessages((prev) => [
           ...prev,
           feedback,

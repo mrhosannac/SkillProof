@@ -13,7 +13,7 @@ import type { CVData } from "@/types/cv";
 
 const CVGeneratorPage = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useAppContext();
+  const { user, setUser, saveProgress } = useAppContext();
   const cvRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<"form" | "preview">("form");
