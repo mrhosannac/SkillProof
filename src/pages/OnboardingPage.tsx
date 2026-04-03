@@ -22,7 +22,7 @@ const validateFullName = (name: string): string | null => {
 
 const OnboardingPage = () => {
   const navigate = useNavigate();
-  const { setUser } = useAppContext();
+  const { setUser, saveProfile } = useAppContext();
   const [fullName, setFullName] = useState("");
   const [field, setField] = useState<FieldOfInterest | "">("");
   const [specialty, setSpecialty] = useState("");
