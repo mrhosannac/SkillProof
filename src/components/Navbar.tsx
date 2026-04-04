@@ -2,18 +2,18 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useAppContext } from "@/context/AppContext";
-import { Menu, X, Shield, Home, ClipboardList, Brain, BarChart3, FileText, MessageSquare, LayoutDashboard, LogIn, LogOut, UserPlus } from "lucide-react";
+import { Menu, X, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const navItems = [
-  { path: "/", label: "Home", icon: Home },
-  { path: "/onboarding", label: "Onboarding", icon: ClipboardList, auth: true },
-  { path: "/quiz", label: "Quiz", icon: Brain, auth: true },
-  { path: "/results", label: "Results", icon: BarChart3, auth: true },
-  { path: "/cv", label: "CV", icon: FileText, auth: true },
-  { path: "/interview", label: "Interview", icon: MessageSquare, auth: true },
-  { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard, auth: true },
+  { path: "/", label: "Home", auth: false },
+  { path: "/onboarding", label: "Onboarding", auth: true },
+  { path: "/quiz", label: "Quiz", auth: true },
+  { path: "/results", label: "Results", auth: true },
+  { path: "/cv", label: "CV", auth: true },
+  { path: "/interview", label: "Interview", auth: true },
+  { path: "/dashboard", label: "Dashboard", auth: true },
 ];
 
 const Navbar = () => {
@@ -41,17 +41,16 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-1">
-          {visibleItems.map(({ path, label, icon: Icon }) => {
+          {visibleItems.map(({ path, label }) => {
             const active = location.pathname === path;
             return (
               <Link
                 key={path}
                 to={path}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
+                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
                   active ? "text-primary" : "text-muted-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4" />
                 {label}
               </Link>
             );
@@ -65,17 +64,16 @@ const Navbar = () => {
                 {user?.fullName || authUser.email}
               </span>
               <Button variant="ghost" size="sm" onClick={handleLogout} className="text-muted-foreground">
-                <LogOut className="h-4 w-4 mr-1" />
                 Logout
               </Button>
             </>
           ) : (
             <>
               <Link to="/login">
-                <Button variant="ghost" size="sm"><LogIn className="h-4 w-4 mr-1" />Login</Button>
+                <Button variant="ghost" size="sm">Login</Button>
               </Link>
               <Link to="/signup">
-                <Button size="sm" className="gradient-primary text-primary-foreground"><UserPlus className="h-4 w-4 mr-1" />Sign Up</Button>
+                <Button size="sm" className="gradient-primary text-primary-foreground">Sign Up</Button>
               </Link>
             </>
           )}
@@ -88,18 +86,17 @@ const Navbar = () => {
 
       {open && (
         <div className="md:hidden border-t border-border bg-background px-4 pb-4 pt-2 space-y-1 animate-fade-up">
-          {visibleItems.map(({ path, label, icon: Icon }) => {
+          {visibleItems.map(({ path, label }) => {
             const active = location.pathname === path;
             return (
               <Link
                 key={path}
                 to={path}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
+                className={`px-3 py-2.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
                   active ? "text-primary" : "text-muted-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4" />
                 {label}
               </Link>
             );
@@ -111,7 +108,7 @@ const Navbar = () => {
                   Signed in as <strong>{user?.fullName || authUser.email}</strong>
                 </p>
                 <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={handleLogout}>
-                  <LogOut className="h-4 w-4 mr-2" />Logout
+                  Logout
                 </Button>
               </>
             ) : (
