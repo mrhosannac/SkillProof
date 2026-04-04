@@ -64,17 +64,16 @@ const Navbar = () => {
                 {user?.fullName || authUser.email}
               </span>
               <Button variant="ghost" size="sm" onClick={handleLogout} className="text-muted-foreground">
-                <LogOut className="h-4 w-4 mr-1" />
                 Logout
               </Button>
             </>
           ) : (
             <>
               <Link to="/login">
-                <Button variant="ghost" size="sm"><LogIn className="h-4 w-4 mr-1" />Login</Button>
+                <Button variant="ghost" size="sm">Login</Button>
               </Link>
               <Link to="/signup">
-                <Button size="sm" className="gradient-primary text-primary-foreground"><UserPlus className="h-4 w-4 mr-1" />Sign Up</Button>
+                <Button size="sm" className="gradient-primary text-primary-foreground">Sign Up</Button>
               </Link>
             </>
           )}
