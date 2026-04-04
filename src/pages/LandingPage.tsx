@@ -88,7 +88,6 @@ const LandingPage = () => {
           <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
             Built for Students & Graduates
           </div>
-          </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-foreground leading-tight">
             Turn your skills into{" "}
             <TypewriterText
