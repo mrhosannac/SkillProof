@@ -96,7 +96,7 @@ const LandingPage = () => {
             />
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            SkillProof helps Nigerian students and graduates assess their skills, close their gaps, and land jobs — powered by AI.
+            SkillProof helps students and graduates assess their skills, close their gaps, and land jobs — powered by AI.
           </p>
           <Button
             size="lg"
