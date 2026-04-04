@@ -41,17 +41,16 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-1">
-          {visibleItems.map(({ path, label, icon: Icon }) => {
+          {visibleItems.map(({ path, label }) => {
             const active = location.pathname === path;
             return (
               <Link
                 key={path}
                 to={path}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
+                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
                   active ? "text-primary" : "text-muted-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4" />
                 {label}
               </Link>
             );
