@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const navItems = [
-  { path: "/", label: "Home", icon: Home },
-  { path: "/onboarding", label: "Onboarding", icon: ClipboardList, auth: true },
-  { path: "/quiz", label: "Quiz", icon: Brain, auth: true },
-  { path: "/results", label: "Results", icon: BarChart3, auth: true },
-  { path: "/cv", label: "CV", icon: FileText, auth: true },
-  { path: "/interview", label: "Interview", icon: MessageSquare, auth: true },
-  { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard, auth: true },
+  { path: "/", label: "Home", auth: false },
+  { path: "/onboarding", label: "Onboarding", auth: true },
+  { path: "/quiz", label: "Quiz", auth: true },
+  { path: "/results", label: "Results", auth: true },
+  { path: "/cv", label: "CV", auth: true },
+  { path: "/interview", label: "Interview", auth: true },
+  { path: "/dashboard", label: "Dashboard", auth: true },
 ];
 
 const Navbar = () => {
