@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useAppContext } from "@/context/AppContext";
-import { Menu, X, Shield, Home, ClipboardList, Brain, BarChart3, FileText, MessageSquare, LayoutDashboard, LogIn, LogOut, UserPlus } from "lucide-react";
+import { Menu, X, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
