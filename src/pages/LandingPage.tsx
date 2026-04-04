@@ -86,7 +86,8 @@ const LandingPage = () => {
       <section className="flex-1 flex items-center justify-center px-4 py-16 md:py-24">
         <div className="container max-w-4xl text-center animate-fade-up">
           <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-            🇳🇬 Built for Nigerian Students & Graduates
+            Built for Students & Graduates
+          </div>
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-foreground leading-tight">
             Turn your skills into{" "}

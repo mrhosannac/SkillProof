@@ -108,7 +108,7 @@ const Navbar = () => {
                   Signed in as <strong>{user?.fullName || authUser.email}</strong>
                 </p>
                 <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={handleLogout}>
-                  <LogOut className="h-4 w-4 mr-2" />Logout
+                  Logout
                 </Button>
               </>
             ) : (
