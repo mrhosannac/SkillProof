@@ -86,18 +86,17 @@ const Navbar = () => {
 
       {open && (
         <div className="md:hidden border-t border-border bg-background px-4 pb-4 pt-2 space-y-1 animate-fade-up">
-          {visibleItems.map(({ path, label, icon: Icon }) => {
+          {visibleItems.map(({ path, label }) => {
             const active = location.pathname === path;
             return (
               <Link
                 key={path}
                 to={path}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
+                className={`px-3 py-2.5 rounded-md text-sm font-medium transition-transform duration-200 ease-out hover:scale-105 ${
                   active ? "text-primary" : "text-muted-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4" />
                 {label}
               </Link>
             );
