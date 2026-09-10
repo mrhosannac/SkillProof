@@ -31,12 +31,13 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const { user: authUser } = useAuth();
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [loadingProfile, setLoadingProfile] = useState(false);
+  const [loadingProfile, setLoadingProfile] = useState(true);
 
   // Load user data from Supabase when auth state changes
   const loadUserData = useCallback(async () => {
     if (!authUser) {
       setUser(null);
+      setLoadingProfile(false);
       return;
     }
 
