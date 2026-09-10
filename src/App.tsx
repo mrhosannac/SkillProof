@@ -17,6 +17,7 @@ import MockInterviewPage from "./pages/MockInterviewPage";
 import DashboardPage from "./pages/DashboardPage";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
+import RouteMeta from "./components/RouteMeta";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <RouteMeta />
             <Navbar />
             <Routes>
               <Route path="/" element={<LandingPage />} />
