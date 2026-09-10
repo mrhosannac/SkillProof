@@ -68,14 +68,15 @@ Return ONLY a valid JSON array with this exact structure (no markdown, no explan
       throw new Error("LOVABLE_API_KEY not configured");
     }
 
-    const response = await fetch("https://api.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "Lovable-API-Key": LOVABLE_API_KEY,
+        "X-Lovable-AIG-SDK": "fetch",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-3.8-flash",
         messages: [
           { role: "system", content: "You are a professional quiz generator. Return ONLY valid JSON arrays. No markdown, no code fences, no explanations." },
           { role: "user", content: prompt },
