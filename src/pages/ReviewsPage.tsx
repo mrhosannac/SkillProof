@@ -104,7 +104,7 @@ const ReviewsPage = () => {
       : await supabase.from("app_reviews").insert({
           ...payload,
           user_id: authUser.id,
-          reviewer_name: authUser.user_metadata?.full_name || "SkillProof User",
+          reviewer_name: profile?.fullName || authUser.user_metadata?.full_name || "SkillProof User",
         });
 
     setSaving(false);
