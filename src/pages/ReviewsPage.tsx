@@ -95,14 +95,15 @@ const ReviewsPage = () => {
     const payload = {
       rating,
       comment: comment.trim(),
-      ...(editingId
-        ? {}
-        : { user_id: authUser.id, reviewer_name: authUser.user_metadata?.full_name || "SkillProof User" }),
     };
 
     const { error } = editingId
       ? await supabase.from("app_reviews").update(payload).eq("id", editingId)
-      : await supabase.from("app_reviews").insert(payload);
+      : await supabase.from("app_reviews").insert({
+          ...payload,
+          user_id: authUser.id,
+          reviewer_name: authUser.user_metadata?.full_name || "SkillProof User",
+        });
 
     setSaving(false);
     if (error) {
