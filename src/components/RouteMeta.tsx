@@ -40,6 +40,10 @@ const routeMeta: Record<string, Meta> = {
     title: "AI Mock Interview Practice | SkillProof",
     description: "Practise with an AI recruiter and get instant feedback on every answer.",
   },
+  "/reviews": {
+    title: "Reviews & Ratings | SkillProof",
+    description: "Read real reviews from SkillProof users and share your own experience with a star rating.",
+  },
   "/dashboard": {
     title: "Your Career Dashboard | SkillProof",
     description: "Track your readiness score, skill progress, streaks and achievements in one place.",
