@@ -8,6 +8,13 @@
       "when": 1793662601333,
       "tag": "0000_app_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793664810389,
+      "tag": "0001_add_avatar_url_to_profiles",
+      "breakpoints": true
     }
   ]
 }
