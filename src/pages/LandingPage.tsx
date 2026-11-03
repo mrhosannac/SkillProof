@@ -3,6 +3,7 @@ import { ArrowRight, Target, FileText, MessageSquare, TrendingUp, UserCheck, Bra
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import TypewriterText from "@/components/TypewriterText";
+import ReviewsSection from "@/components/ReviewsSection";
 
 const features = [
   { icon: Target, title: "Skills Assessment", desc: "Take a quick quiz to evaluate your current skill level" },
@@ -210,6 +211,9 @@ const LandingPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Reviews & Ratings */}
+      <ReviewsSection />
 
       {/* Footer */}
       <footer className="px-4 py-6 text-center border-t border-border">

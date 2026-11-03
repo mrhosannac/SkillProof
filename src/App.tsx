@@ -14,7 +14,6 @@ import QuizPage from "./pages/QuizPage";
 import ResultsPage from "./pages/ResultsPage";
 import CVGeneratorPage from "./pages/CVGeneratorPage";
 import MockInterviewPage from "./pages/MockInterviewPage";
-import ReviewsPage from "./pages/ReviewsPage";
 import DashboardPage from "./pages/DashboardPage";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
@@ -41,7 +40,6 @@ const App = () => (
               <Route path="/results" element={<ProtectedRoute><ResultsPage /></ProtectedRoute>} />
               <Route path="/cv" element={<ProtectedRoute><CVGeneratorPage /></ProtectedRoute>} />
               <Route path="/interview" element={<ProtectedRoute><MockInterviewPage /></ProtectedRoute>} />
-              <Route path="/reviews" element={<ReviewsPage />} />
               <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
