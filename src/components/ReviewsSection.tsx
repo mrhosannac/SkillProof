@@ -6,7 +6,7 @@ import { useAppContext } from "@/context/AppContext";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { Star, Pencil, Trash2, MessageSquareHeart } from "lucide-react";
+import { Star, Trash2, MessageSquareHeart } from "lucide-react";
 import { toast } from "sonner";
 
 interface Review {
@@ -32,7 +32,7 @@ const Stars = ({ rating, className = "" }: { rating: number; className?: string 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
 
-const ReviewsPage = () => {
+const ReviewsSection = () => {
   const { user: authUser } = useAuth();
   const { user: profile } = useAppContext();
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -138,24 +138,24 @@ const ReviewsPage = () => {
   const myReview = authUser ? reviews.find((r) => r.user_id === authUser.id) : undefined;
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container max-w-4xl py-10 px-4">
+    <section className="px-4 py-16 bg-card">
+      <div className="container max-w-4xl">
         {/* Header */}
         <div className="text-center mb-8 animate-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-4 py-1.5 text-xs font-medium text-muted-foreground mb-4">
             <MessageSquareHeart className="h-3.5 w-3.5 text-primary" />
             Reviews &amp; Ratings
           </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-foreground mb-2">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
             What Our Users Say
-          </h1>
+          </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
             See how SkillProof is helping students and graduates move forward in their career — and share your own experience.
           </p>
         </div>
 
         {/* Rating summary */}
-        <Card className="p-6 mb-8 bg-card shadow-sm">
+        <Card className="p-6 mb-8 bg-background shadow-sm">
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="text-center sm:min-w-[160px]">
               <div className="text-5xl font-extrabold text-primary">
@@ -185,10 +185,10 @@ const ReviewsPage = () => {
         </Card>
 
         {/* Review form */}
-        <Card className="p-6 mb-8 bg-card shadow-sm">
-          <h2 className="text-lg font-bold mb-1">
+        <Card className="p-6 mb-8 bg-background shadow-sm">
+          <h3 className="text-lg font-bold mb-1">
             {editingId ? "Update Your Review" : "Share Your Experience"}
-          </h2>
+          </h3>
           <p className="text-sm text-muted-foreground mb-4">
             {authUser
               ? myReview
@@ -258,7 +258,7 @@ const ReviewsPage = () => {
 
         {/* Review list */}
         <div className="space-y-4">
-          <h2 className="text-lg font-bold">All Reviews</h2>
+          <h3 className="text-lg font-bold">All Reviews</h3>
           {loading ? (
             <div className="space-y-3">
               {[1, 2, 3].map((n) => (
@@ -273,7 +273,7 @@ const ReviewsPage = () => {
             </div>
           ) : (
             reviews.map((r) => (
-              <Card key={r.id} className="p-5 bg-card shadow-sm animate-fade-up">
+              <Card key={r.id} className="p-5 bg-background shadow-sm animate-fade-up">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="h-9 w-9 shrink-0 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center">
@@ -294,8 +294,8 @@ const ReviewsPage = () => {
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
-export default ReviewsPage;
+export default ReviewsSection;

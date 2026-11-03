@@ -13,7 +13,6 @@ const navItems = [
   { path: "/results", label: "Results", auth: true },
   { path: "/cv", label: "CV", auth: true },
   { path: "/interview", label: "Interview", auth: true },
-  { path: "/reviews", label: "Reviews", auth: false },
   { path: "/dashboard", label: "Dashboard", auth: true },
 ];
 
