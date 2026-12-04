@@ -6,7 +6,7 @@ An AI-powered career preparation platform built to help students and fresh gradu
 
 ---
 
-## 🌟 Features
+## Features
 
 - **Personalized Skills Assessment:** Dynamic, AI-generated technical quizzes tailored specifically to user-entered skills and specialization levels (Beginner, Intermediate, Advanced).
 - **Skill Gap Analysis & Roadmap:** Instant feedback on strengths, employer expectations, and curated, verified learning resources from platforms like freeCodeCamp, Coursera, and Khan Academy.
@@ -17,7 +17,7 @@ An AI-powered career preparation platform built to help students and fresh gradu
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Framer Motion
 - **Backend & Database:** Lovable Cloud / Supabase (PostgreSQL, Row-Level Security, Auth)
