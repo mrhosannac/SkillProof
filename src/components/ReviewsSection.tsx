@@ -11,11 +11,17 @@ import { toast } from "sonner";
 
 interface Review {
   id: string;
-  user_id: string;
   reviewer_name: string;
   rating: number;
   comment: string | null;
   created_at: string;
+}
+
+interface OwnReview {
+  id: string;
+  user_id: string;
+  rating: number;
+  comment: string | null;
 }
 
 const Stars = ({ rating, className = "" }: { rating: number; className?: string }) => (
@@ -36,6 +42,7 @@ const ReviewsSection = () => {
   const { user: authUser } = useAuth();
   const { user: profile } = useAppContext();
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [myReview, setMyReview] = useState<OwnReview | null>(null);
   const [loading, setLoading] = useState(true);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
@@ -45,18 +52,53 @@ const ReviewsSection = () => {
   const loadReviews = useCallback(async () => {
     setLoading(true);
     const { data, error } = await supabase
-      .from("app_reviews")
-      .select("id, user_id, reviewer_name, rating, comment, created_at")
+      .from("public_app_reviews")
+      .select("id, reviewer_name, rating, comment, created_at")
       .order("created_at", { ascending: false });
 
     if (error) {
       toast.error("We couldn't load the reviews. Please try again.");
       console.error("Error loading reviews:", error);
     } else if (data) {
-      setReviews(data as Review[]);
+      setReviews(data.flatMap((review) => {
+        if (
+          review.id === null ||
+          review.reviewer_name === null ||
+          review.rating === null ||
+          review.created_at === null
+        ) {
+          return [];
+        }
+
+        return [{
+          id: review.id,
+          reviewer_name: review.reviewer_name,
+          rating: review.rating,
+          comment: review.comment,
+          created_at: review.created_at,
+        }];
+      }));
+    }
+
+    if (authUser) {
+      const { data: ownReview, error: ownReviewError } = await supabase
+        .from("app_reviews")
+        .select("id, user_id, rating, comment")
+        .eq("user_id", authUser.id)
+        .limit(1)
+        .maybeSingle();
+
+      if (ownReviewError) {
+        console.error("Error loading your review:", ownReviewError);
+        setMyReview(null);
+      } else {
+        setMyReview(ownReview);
+      }
+    } else {
+      setMyReview(null);
     }
     setLoading(false);
-  }, []);
+  }, [authUser]);
 
   useEffect(() => {
     loadReviews();
@@ -70,17 +112,16 @@ const ReviewsSection = () => {
       setEditingId(null);
       return;
     }
-    const existing = reviews.find((r) => r.user_id === authUser.id);
-    if (existing) {
-      setEditingId(existing.id);
-      setRating(existing.rating);
-      setComment(existing.comment || "");
+    if (myReview?.user_id === authUser.id) {
+      setEditingId(myReview.id);
+      setRating(myReview.rating);
+      setComment(myReview.comment || "");
     } else {
       setEditingId(null);
       setRating(0);
       setComment("");
     }
-  }, [authUser, reviews]);
+  }, [authUser, myReview]);
 
   const handleSubmit = async () => {
     if (!authUser) return;
@@ -135,7 +176,7 @@ const ReviewsSection = () => {
     ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
     : 0;
   const starCount = (n: number) => reviews.filter((r) => r.rating === n).length;
-  const myReview = authUser ? reviews.find((r) => r.user_id === authUser.id) : undefined;
+  const currentUserReview = authUser && myReview?.user_id === authUser.id ? myReview : null;
 
   return (
     <section className="px-4 py-16 bg-card">
@@ -191,7 +232,7 @@ const ReviewsSection = () => {
           </h3>
           <p className="text-sm text-muted-foreground mb-4">
             {authUser
-              ? myReview
+              ? currentUserReview
                 ? "You can edit or delete your review any time."
                 : "How has SkillProof helped you? Your feedback helps other students decide."
               : "Log in to leave your own review and help others decide."}
