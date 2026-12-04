@@ -2,7 +2,7 @@
 
 An AI-powered career preparation platform built to help students and fresh graduates assess their skills, discover what employers want, close knowledge gaps, and prepare for the job market.
 
-🔗 **Live App:** [https://skillproof-intl.lovable.app](https://skillproof-intl.lovable.app)
+**Live App:** [https://skillproof-intl.lovable.app](https://skillproof-intl.lovable.app)
 
 ---
 
